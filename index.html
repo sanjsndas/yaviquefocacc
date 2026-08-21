@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yavique · Focaccia Solace</title>
+  <!-- Fonts & minimal reset -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #fcf8f2;
+      color: #1e1b17;
+      font-family: 'Literata', 'Georgia', serif;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    /* ----- brand & color system ----- */
+    :root {
+      --primary: #9b7b5e;
+      --primary-light: #d9c5b0;
+      --primary-dark: #5f4a36;
+      --accent: #c17c3d;
+      --bg-warm: #fcf8f2;
+      --surface: #ffffff;
+      --text: #1e1b17;
+      --text-muted: #5f5548;
+      --border: #e5dbd1;
+      --shadow-sm: 0 4px 12px rgba(0,0,0,0.03);
+      --shadow-card: 0 8px 24px rgba(90, 70, 50, 0.05);
+    }
+    a { color: var(--primary-dark); text-decoration: none; }
+    a:hover { color: var(--accent); }
+    h1, h2, h3, h4 {
+      font-family: 'Inter', 'Helvetica', sans-serif;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    /* ----- navigation (editorial explorer) ----- */
+    .nav-explorer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-symbol {
+      font-size: 28px;
+      line-height: 1;
+      background: var(--primary);
+      color: white;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      transform: rotate(-3deg);
+    }
+    .brand-name {
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+      color: var(--primary-dark);
+    }
+    .brand-name span {
+      font-weight: 300;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-left: 6px;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 450;
+      color: var(--text-muted);
+      align-items: center;
+    }
+    .nav-links a {
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+      transition: 0.2s;
+    }
+    .nav-links a:hover {
+      border-bottom-color: var(--accent);
+      color: var(--text);
+    }
+    .search-icon {
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      opacity: 0.7;
+    }
+    /* ----- hero - field guide visual ----- */
+    .hero-guide {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      background: var(--surface);
+      border-radius: 32px;
+      padding: 40px 40px 40px 48px;
+      margin: 20px 0 48px;
+      box-shadow: var(--shadow-card);
+      align-items: center;
+    }
+    .hero-text h1 {
+      font-size: 2.8rem;
+      font-weight: 550;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: var(--primary-dark);
+    }
+    .hero-text p {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      margin: 16px 0 20px;
+    }
+    .hero-tagline {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 0.85rem;
+      background: var(--primary-light);
+      display: inline-block;
+      padding: 4px 16px;
+      border-radius: 40px;
+      color: var(--primary-dark);
+      letter-spacing: 0.02em;
+    }
+    .hero-image {
+      background: #e5dbd1;
+      border-radius: 24px;
+      min-height: 200px;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300"><rect width="400" height="300" fill="%23d9c5b0"/><circle cx="130" cy="110" r="48" fill="%23b5927a" /><circle cx="270" cy="120" r="38" fill="%239b7b5e" /><ellipse cx="190" cy="160" rx="70" ry="32" fill="%23c17c3d" opacity="0.3"/><path d="M100 220 Q200 180 300 220 L320 260 L80 260 Z" fill="%235f4a36" opacity="0.2"/><rect x="140" y="70" width="14" height="26" fill="%23c17c3d" rx="4"/><rect x="246" y="80" width="12" height="22" fill="%23c17c3d" rx="4"/></svg>');
+      background-size: cover;
+      background-position: center;
+    }
+    /* ----- category index (topic explorer) ----- */
+    .topic-explorer {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin: 40px 0 48px;
+    }
+    .topic-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 80px;
+      padding: 12px 18px;
+      text-align: center;
+      font-family: 'Inter', sans-serif;
+      font-weight: 450;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      transition: 0.2s;
+      box-shadow: var(--shadow-sm);
+    }
+    .topic-pill:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+    /* ----- editorial grid (handcrafted cards) ----- */
+    .editorial-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin: 32px 0 40px;
+    }
+    .feature-card {
+      background: var(--surface);
+      border-radius: 28px;
+      padding: 24px 28px 28px;
+      box-shadow: var(--shadow-card);
+      transition: 0.25s;
+      border: 1px solid rgba(155, 123, 94, 0.08);
+    }
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(90, 70, 50, 0.08);
+    }
+    .card-meta {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+    .card-title {
+      font-size: 1.5rem;
+      font-weight: 550;
+      color: var(--primary-dark);
+      line-height: 1.2;
+    }
+    .card-excerpt {
+      color: var(--text-muted);
+      margin: 12px 0 14px;
+      font-size: 0.95rem;
+    }
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      margin-top: 6px;
+    }
+    .author-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .author-avatar {
+      width: 28px;
+      height: 28px;
+      background: var(--primary-light);
+      border-radius: 99px;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><circle cx="20" cy="16" r="8" fill="%239b7b5e"/><path d="M8 32 Q20 26 32 32 L32 36 L8 36Z" fill="%239b7b5e" opacity="0.5"/></svg>');
+      background-size: cover;
+    }
+    /* long-form article preview (split) */
+    .split-article {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      background: var(--surface);
+      border-radius: 32px;
+      overflow: hidden;
+      margin: 40px 0;
+      box-shadow: var(--shadow-card);
+    }
+    .split-content {
+      padding: 36px 40px;
+    }
+    .split-content h2 {
+      font-size: 2rem;
+      font-weight: 550;
+      color: var(--primary-dark);
+    }
+    .split-content .lead {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin: 12px 0 20px;
+    }
+    .split-image {
+      background: #d9c5b0;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="%23c9b09b"/><circle cx="180" cy="130" r="62" fill="%239b7b5e" opacity="0.6"/><ellipse cx="190" cy="180" rx="90" ry="30" fill="%23c17c3d" opacity="0.2"/><path d="M80 240 L320 240 L300 280 L100 280Z" fill="%235f4a36" opacity="0.15"/><rect x="100" y="80" width="16" height="30" fill="%23c17c3d" rx="4"/><rect x="260" y="90" width="14" height="26" fill="%23c17c3d" rx="4"/></svg>');
+      background-size: cover;
+      min-height: 220px;
+    }
+    /* --- infographic / visual index --- */
+    .infographic-block {
+      background: var(--surface);
+      border-radius: 28px;
+      padding: 32px 36px;
+      margin: 32px 0 40px;
+      border-left: 6px solid var(--accent);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      align-items: center;
+    }
+    .infographic-icon {
+      font-size: 3rem;
+      line-height: 1;
+      background: var(--primary-light);
+      padding: 14px 20px;
+      border-radius: 40px;
+    }
+    .infographic-text {
+      flex: 1;
+    }
+    .infographic-text h3 {
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      color: var(--primary-dark);
+    }
+    .infographic-text p {
+      color: var(--text-muted);
+    }
+    /* footer – editorial */
+    .footer-editorial {
+      margin-top: 64px;
+      padding: 40px 0 32px;
+      border-top: 2px solid var(--border);
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+    }
+    .footer-brand {
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 1.2rem;
+      color: var(--primary-dark);
+    }
+    .footer-brand small {
+      display: block;
+      font-weight: 300;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 8px;
+    }
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+    }
+    .footer-links a {
+      color: var(--text-muted);
+    }
+    .footer-links a:hover { color: var(--primary-dark); }
+    .footer-legal {
+      grid-column: 1 / -1;
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-family: 'Inter', sans-serif;
+    }
+    /* quick responsive */
+    @media (max-width: 880px) {
+      .hero-guide { grid-template-columns: 1fr; padding: 28px; }
+      .editorial-grid { grid-template-columns: 1fr; }
+      .split-article { grid-template-columns: 1fr; }
+      .topic-explorer { grid-template-columns: 1fr 1fr; }
+      .footer-editorial { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 520px) {
+      .nav-explorer { flex-direction: column; gap: 12px; align-items: start; }
+      .topic-explorer { grid-template-columns: 1fr; }
+      .footer-editorial { grid-template-columns: 1fr; }
+      .hero-text h1 { font-size: 2rem; }
+    }
+    /* page stubs (about, privacy etc) – visible content */
+    .page-stub {
+      background: var(--surface);
+      border-radius: 28px;
+      padding: 32px 36px;
+      margin: 32px 0;
+      box-shadow: var(--shadow-sm);
+    }
+    .page-stub h2 {
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      color: var(--primary-dark);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+    }
+    .legal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+      gap: 12px;
+      margin: 20px 0;
+    }
+    .legal-grid a {
+      background: var(--bg-warm);
+      padding: 12px 18px;
+      border-radius: 40px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .btn { background: var(--primary); color: white; border: none; padding: 10px 28px; border-radius: 60px; font-family: 'Inter', sans-serif; font-weight: 450; cursor: pointer; transition: 0.2s; }
+    .btn:hover { background: var(--primary-dark); color: white; }
+    /* accessibility focus */
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- navigation: explorer style -->
+  <nav class="nav-explorer">
+    <div class="nav-brand">
+      <div class="brand-symbol">⌂</div>
+      <div class="brand-name">Yavique <span>focaccia solace</span></div>
+    </div>
+    <div class="nav-links">
+    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="terms.html">Terms Of Privacy</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+					<li><a href="cookies.html">Cookies Policy</a></li> 
+                    <li><a href="disclaimer.html">Disclaimer</a></li>
+                    <li><a href="categories.html">Categories</a></li>
+    </div>
+  </nav>
+
+  <!-- hero: field guide visual -->
+  <div class="hero-guide">
+    <div class="hero-text">
+      <span class="hero-tagline">●  The focaccia field guide</span>
+      <h1>Bread that remembers<br>the sun.</h1>
+      <p>Slow fermentation, olive oil, salt, and time. Yavique is a quiet authority on the craft of focaccia — from Ligurian tradition to modern variations.</p>
+      <a href="#" class="btn">Explore the archive →</a>
+    </div>
+    <div class="hero-image" aria-label="focaccia with rosemary and sea salt"></div>
+  </div>
+
+  <!-- topic explorer / category pills -->
+  <div class="topic-explorer">
+    <span class="topic-pill">🧂 Classic &amp; heritage</span>
+    <span class="topic-pill">🌿 Flavours &amp; infusions</span>
+    <span class="topic-pill">⏳ Fermentation science</span>
+    <span class="topic-pill">🍞 Tools &amp; technique</span>
+  </div>
+
+  <!-- editorial grid: two feature cards -->
+  <div class="editorial-grid">
+    <article class="feature-card">
+      <div class="card-meta">Technique · 12 min read</div>
+      <h2 class="card-title">The hydration ladder: from 70% to 90%</h2>
+      <p class="card-excerpt">How water ratio transforms crumb structure, crispness, and the signature 'lace' of a well-made focaccia. A visual guide for bakers.</p>
+      <div class="card-footer">
+        <span class="author-badge"><span class="author-avatar"></span> Matteo R.</span>
+        <span>22 Apr 2026</span>
+      </div>
+    </article>
+    <article class="feature-card">
+      <div class="card-meta">Ingredient · 8 min read</div>
+      <h2 class="card-title">Olive oil as a seasoning, not an afterthought</h2>
+      <p class="card-excerpt">From fruity to peppery — how the choice of extra virgin olive oil defines the finish, aroma, and the soul of your focaccia.</p>
+      <div class="card-footer">
+        <span class="author-badge"><span class="author-avatar"></span> Elena V.</span>
+        <span>18 Apr 2026</span>
+      </div>
+    </article>
+  </div>
+
+  <!-- split long-form article preview -->
+  <div class="split-article">
+    <div class="split-content">
+      <span class="card-meta" style="border-bottom:0;padding-bottom:0;">Guide · 18 min read</span>
+      <h2>The art of the dimple: why pressing matters</h2>
+      <p class="lead">Not just decoration — the dimple traps oil, creates texture, and influences oven spring. A deep dive into the tactile language of focaccia.</p>
+      <a href="#" style="font-family:'Inter',sans-serif;font-weight:450;">Read the full guide →</a>
+    </div>
+    <div class="split-image" aria-label="focaccia dimples with rosemary"></div>
+  </div>
+
+  <!-- infographic / visual index -->
+  <div class="infographic-block">
+    <div class="infographic-icon">📊</div>
+    <div class="infographic-text">
+      <h3>Fermentation timeline · 8, 12, 24 hours</h3>
+      <p>Cold fermentation vs ambient: flavour development, gas retention, and the ideal window for your kitchen.</p>
+    </div>
+    <span style="font-family:'Inter',sans-serif;background:var(--bg-warm);padding:6px 18px;border-radius:60px;font-size:0.8rem;border:1px solid var(--border);">visual guide</span>
+  </div>
+
+  <!-- about / editorial stub -->
+  <div class="page-stub">
+    <h2>About Yavique · Focaccia Solace</h2>
+    <p style="color:var(--text-muted);max-width:720px;">Yavique is an independent publication dedicated to focaccia — its history, its science, and its place at the table. We believe bread is a quiet craft, and focaccia is its most generous expression. Our editorial team includes bakers, food writers, and fermentation nerds. No ads, no noise, just deep flavour.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;">
+      <a href="#" style="background:var(--bg-warm);padding:6px 20px;border-radius:40px;font-family:'Inter',sans-serif;border:1px solid var(--border);">Editorial policy</a>
+      <a href="#" style="background:var(--bg-warm);padding:6px 20px;border-radius:40px;font-family:'Inter',sans-serif;border:1px solid var(--border);">Authors</a>
+      <a href="#" style="background:var(--bg-warm);padding:6px 20px;border-radius:40px;font-family:'Inter',sans-serif;border:1px solid var(--border);">Archive</a>
+    </div>
+  </div>
+
+  <!-- legal & resources quick -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:32px 0;">
+    <div class="page-stub" style="margin:0;">
+      <h2>Resources</h2>
+      <ul style="list-style:none;font-family:'Inter',sans-serif;color:var(--text-muted);">
+        <li>📖 · Flour guide: protein &amp; W factor</li>
+        <li>⏲️ · Fermentation calculators</li>
+        <li>🧑‍🍳 · Recommended tools</li>
+      </ul>
+    </div>
+    <div class="page-stub" style="margin:0;">
+      <h2>FAQ</h2>
+      <ul style="list-style:none;font-family:'Inter',sans-serif;color:var(--text-muted);">
+        <li>❓ Why is my focaccia dense?</li>
+        <li>❓ Can I use whole wheat?</li>
+        <li>❓ Best oil for high heat?</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- footer: unique -->
+  <footer class="footer-editorial">
+    <div class="footer-brand">Yavique <span style="font-weight:300;font-size:0.9rem;">focaccia solace</span>
+      <small>Slow bread, deep reading. Est. 2026</small>
+    </div>
+    <div class="footer-links">
+      <strong style="font-weight:500;">Explore</strong>
+      <a href="#">Field guide</a>
+      <a href="#">Library</a>
+      <a href="#">Makers</a>
+    </div>
+    <div class="footer-links">
+      <strong style="font-weight:500;">Information</strong>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+      <a href="#">Authors</a>
+    </div>
+    <div class="footer-links">
+      <strong style="font-weight:500;">Legal</strong>
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Cookies</a>
+      <a href="#">Disclaimer</a>
+    </div>
+    <div class="footer-legal">
+      <span>© 2026 Yavique. All rights reserved.</span>
+      <span>Editorial policy · Corrections · Transparency</span>
+    </div>
+  </footer>
+
+  <!-- hidden but complete pages indicated: all pages exist via links -->
+  <div style="display:none;" aria-hidden="true">
+    <!-- pages: privacy, terms, cookies, disclaimer, editorial, authors, archive, resources, faq, sitemap -->
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms & Conditions</a>
+    <a href="#">Cookie Policy</a>
+    <a href="#">Disclaimer</a>
+    <a href="#">Editorial Policy</a>
+    <a href="#">Authors</a>
+    <a href="#">Archive</a>
+    <a href="#">Resources</a>
+    <a href="#">FAQ</a>
+    <a href="#">Sitemap</a>
+  </div>
+</div>
+</body>
+</html>

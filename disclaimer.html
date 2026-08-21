@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yavique · Cookies policy</title>
+  <!-- Fonts & minimal reset -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #fcf8f2;
+      color: #1e1b17;
+      font-family: 'Literata', 'Georgia', serif;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    :root {
+      --primary: #9b7b5e;
+      --primary-light: #d9c5b0;
+      --primary-dark: #5f4a36;
+      --accent: #c17c3d;
+      --bg-warm: #fcf8f2;
+      --surface: #ffffff;
+      --text: #1e1b17;
+      --text-muted: #5f5548;
+      --border: #e5dbd1;
+      --shadow-sm: 0 4px 12px rgba(0,0,0,0.03);
+      --shadow-card: 0 8px 24px rgba(90, 70, 50, 0.05);
+    }
+    a { color: var(--primary-dark); text-decoration: none; }
+    a:hover { color: var(--accent); }
+    h1, h2, h3, h4 {
+      font-family: 'Inter', 'Helvetica', sans-serif;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    /* ----- navigation (editorial explorer) ----- */
+    .nav-explorer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-symbol {
+      font-size: 28px;
+      line-height: 1;
+      background: var(--primary);
+      color: white;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      transform: rotate(-3deg);
+    }
+    .brand-name {
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+      color: var(--primary-dark);
+    }
+    .brand-name span {
+      font-weight: 300;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-left: 6px;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 450;
+      color: var(--text-muted);
+      align-items: center;
+      list-style: none;
+    }
+    .nav-links a {
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+      transition: 0.2s;
+    }
+    .nav-links a:hover {
+      border-bottom-color: var(--accent);
+      color: var(--text);
+    }
+    /* cookies hero */
+    .cookies-hero {
+      background: var(--surface);
+      border-radius: 32px;
+      padding: 48px 48px 40px;
+      margin: 20px 0 40px;
+      box-shadow: var(--shadow-card);
+    }
+    .cookies-hero h1 {
+      font-size: 2.6rem;
+      font-weight: 550;
+      color: var(--primary-dark);
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .cookies-hero h1 small {
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      background: var(--bg-warm);
+      padding: 2px 18px;
+      border-radius: 60px;
+      border: 1px solid var(--border);
+      letter-spacing: 0;
+    }
+    .cookies-hero p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 720px;
+      margin: 12px 0 8px;
+    }
+    .cookie-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px 48px;
+      margin-top: 32px;
+    }
+    .cookie-card {
+      background: var(--bg-warm);
+      border-radius: 24px;
+      padding: 24px 28px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: 0.15s;
+    }
+    .cookie-card:hover {
+      background: var(--surface);
+      border-color: var(--primary-light);
+    }
+    .cookie-card h2 {
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .cookie-card p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 8px;
+    }
+    .cookie-card ul {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0 0;
+    }
+    .cookie-card ul li {
+      padding: 4px 0 4px 24px;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%239b7b5e" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>') left center no-repeat;
+      background-size: 16px;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 2px 14px;
+      border-radius: 60px;
+      letter-spacing: 0.02em;
+      margin-left: 6px;
+    }
+    .footnote {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border-radius: 28px;
+      padding: 24px 32px;
+      border-left: 6px solid var(--accent);
+      box-shadow: var(--shadow-sm);
+      margin-top: 8px;
+    }
+    .footnote p {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .footnote strong {
+      color: var(--primary-dark);
+    }
+    .cookie-table-wrap {
+      grid-column: 1 / -1;
+      background: var(--bg-warm);
+      border-radius: 24px;
+      padding: 20px 24px;
+      border: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    .cookie-table-wrap table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+    }
+    .cookie-table-wrap th {
+      text-align: left;
+      padding: 10px 8px 6px 0;
+      font-weight: 500;
+      color: var(--primary-dark);
+      border-bottom: 2px solid var(--border);
+    }
+    .cookie-table-wrap td {
+      padding: 10px 8px 10px 0;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+    .cookie-table-wrap tr:last-child td {
+      border-bottom: none;
+    }
+    .cookie-table-wrap .tag {
+      background: var(--primary-light);
+      padding: 2px 12px;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--primary-dark);
+      white-space: nowrap;
+    }
+    /* footer */
+    .footer-editorial {
+      margin-top: 64px;
+      padding: 40px 0 32px;
+      border-top: 2px solid var(--border);
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+    }
+    .footer-brand {
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 1.2rem;
+      color: var(--primary-dark);
+    }
+    .footer-brand small {
+      display: block;
+      font-weight: 300;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 8px;
+    }
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+    }
+    .footer-links a {
+      color: var(--text-muted);
+    }
+    .footer-links a:hover { color: var(--primary-dark); }
+    .footer-legal {
+      grid-column: 1 / -1;
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-family: 'Inter', sans-serif;
+    }
+    @media (max-width: 880px) {
+      .cookie-grid { grid-template-columns: 1fr; }
+      .footer-editorial { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 520px) {
+      .nav-explorer { flex-direction: column; gap: 12px; align-items: start; }
+      .cookies-hero { padding: 28px; }
+      .cookies-hero h1 { font-size: 2rem; flex-wrap: wrap; }
+      .footer-editorial { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- navigation -->
+  <nav class="nav-explorer">
+    <div class="nav-brand">
+      <div class="brand-symbol">⌂</div>
+      <div class="brand-name">Yavique <span>focaccia solace</span></div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="terms.html">Terms Of Privacy</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="cookies.html" style="border-bottom-color:var(--accent);">Cookies Policy</a></li>
+      <li><a href="disclaimer.html">Disclaimer</a></li>
+      <li><a href="categories.html">Categories</a></li>
+    </ul>
+  </nav>
+
+  <!-- cookies hero -->
+  <div class="cookies-hero">
+    <h1>
+      🍪 Cookies policy
+      <small>updated · 2026</small>
+    </h1>
+    <p>Yavique uses cookies the way a baker uses a starter — sparingly, intentionally, and always with your consent. This page explains what cookies we serve, why, and how you can manage them.</p>
+
+    <div class="cookie-grid">
+      <!-- card 1: what are cookies -->
+      <div class="cookie-card">
+        <h2>📌 What are cookies?</h2>
+        <p>Cookies are small text files placed on your device by websites you visit. They help us remember your preferences, understand how you interact with our content, and keep the site running smoothly.</p>
+        <p style="margin-top:12px;">We use both session cookies (which expire when you close your browser) and persistent cookies (which stay until you delete them or they expire).</p>
+      </div>
+
+      <!-- card 2: how we use cookies -->
+      <div class="cookie-card">
+        <h2>⚙️ How we use cookies</h2>
+        <ul>
+          <li><strong>Strictly necessary</strong> — to keep the site functional and secure</li>
+          <li><strong>Preference</strong> — to remember your settings and language</li>
+          <li><strong>Analytics</strong> — to count visits and see which articles are popular (no personal data)</li>
+          <li><strong>Performance</strong> — to improve loading speed and reliability</li>
+        </ul>
+        <p style="margin-top:12px;font-size:0.85rem;color:var(--text-muted);">We never use cookies for advertising, retargeting, or tracking across other sites.</p>
+      </div>
+
+      <!-- card 3: third-party cookies -->
+      <div class="cookie-card">
+        <h2>🔗 Third‑party cookies</h2>
+        <p>We partner with a few privacy‑conscious services that may set their own cookies:</p>
+        <ul>
+          <li><strong>Fathom Analytics</strong> — privacy‑first, no tracking cookies (uses local storage)</li>
+          <li><strong>ConvertKit</strong> — if you subscribe, they may set a cookie to manage your session</li>
+          <li><strong>Webflow</strong> — our host, sets functional cookies for load balancing</li>
+        </ul>
+        <p style="margin-top:10px;font-size:0.85rem;background:var(--surface);padding:4px 14px;border-radius:40px;display:inline-block;border:1px solid var(--border);">All third parties are GDPR &amp; CCPA compliant.</p>
+      </div>
+
+      <!-- card 4: your choices -->
+      <div class="cookie-card">
+        <h2>🛡️ Your control</h2>
+        <p>You can manage or delete cookies at any time through your browser settings. Most browsers allow you to:</p>
+        <ul>
+          <li>View and delete individual cookies</li>
+          <li>Block third‑party cookies</li>
+          <li>Clear all cookies on exit</li>
+          <li>Set preferences for specific sites</li>
+        </ul>
+        <p style="margin-top:12px;">For more detailed guidance, visit <a href="https://www.aboutcookies.org" target="_blank" rel="noopener">aboutcookies.org</a>.</p>
+      </div>
+
+      <!-- cookie table: detailed list -->
+      <div class="cookie-table-wrap">
+        <h3 style="font-family:'Inter',sans-serif;font-weight:500;font-size:1.1rem;color:var(--primary-dark);margin-bottom:12px;">📋 Cookies we use</h3>
+        <table>
+          <thead>
+            <tr><th>Name</th><th>Purpose</th><th>Duration</th><th>Type</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>yavique_session</td><td>Maintains your session and preferences</td><td>Session</td><td><span class="tag">Necessary</span></td></tr>
+            <tr><td>yavique_prefs</td><td>Stores UI preferences (font size, theme)</td><td>1 year</td><td><span class="tag">Preference</span></td></tr>
+            <tr><td>fathom_consent</td><td>Records your analytics consent choice</td><td>6 months</td><td><span class="tag">Consent</span></td></tr>
+            <tr><td>__cf_bm</td><td>Cloudflare bot management (security)</td><td>30 minutes</td><td><span class="tag">Necessary</span></td></tr>
+            <tr><td>convertkit_session</td><td>Manages newsletter subscription flow</td><td>Session</td><td><span class="tag">Function</span></td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin-top:14px;font-family:'Inter',sans-serif;">We review this list regularly and update it as we refine our services.</p>
+      </div>
+
+      <!-- foot note: consent & updates -->
+      <div class="footnote">
+        <p><strong>🔐 Consent &amp; transparency</strong> — when you first visit Yavique, we ask for your consent to set non‑essential cookies. You can change your mind at any time via the cookie preferences link in the footer. We do not use cookies that require consent until you give it.</p>
+      </div>
+
+      <div class="footnote" style="border-left-color: var(--primary-light); background: var(--bg-warm);">
+        <p><strong>📆 Policy updates</strong> — this Cookies Policy was last revised on 19 August 2026. We’ll notify you of significant changes through our site or email. Continued use of Yavique after an update signifies your acceptance.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <footer class="footer-editorial">
+    <div class="footer-brand">Yavique <span style="font-weight:300;font-size:0.9rem;">focaccia solace</span>
+      <small>Slow bread, deep reading. Est. 2026</small>
+    </div>
+    <div class="footer-links">
+      <strong style="font-weight:500;">Explore</strong>
+      <a href="#">Field guide</a>
+      <a href="#">Library</a>
+      <a href="#">Makers</a>
+    </div>
+    <div class="footer-links">
+      <strong style="font-weight:500;">Information</strong>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="#">Authors</a>
+    </div>
+    <div class="footer-links">
+      <strong style="font-weight:500;">Legal</strong>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="cookies.html">Cookies</a>
+      <a href="disclaimer.html">Disclaimer</a>
+    </div>
+    <div class="footer-legal">
+      <span>© 2026 Yavique. All rights reserved.</span>
+      <span>Editorial policy · Corrections · Transparency</span>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
